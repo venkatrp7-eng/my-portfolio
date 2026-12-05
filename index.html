@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venkatraman Se | Accounts Receivable and Operations</title>
+<meta name="description" content="Portfolio of Venkatraman Se, accounts receivable and operations specialist with 7.5 years of experience.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F3EC;
+    --ink: #1C2230;
+    --muted: #5C6372;
+    --rule: #CFC7B6;
+    --ledger-red: #A8322D;
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 17px/1.7 var(--sans);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--ledger-red);
+    outline-offset: 3px;
+  }
+
+  .wrap {
+    width: min(920px, 100% - 48px);
+    margin-inline: auto;
+  }
+
+  /* Top navigation */
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .site-nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-height: 60px;
+    flex-wrap: wrap;
+    padding-block: 10px;
+  }
+
+  .site-nav .name {
+    font: 500 1.05rem/1 var(--serif);
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  .site-nav a {
+    font-size: 0.92rem;
+    color: var(--muted);
+    padding-block: 4px;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .site-nav a:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+
+  /* Hero */
+  .hero {
+    padding-block: clamp(64px, 12vw, 120px) clamp(48px, 8vw, 80px);
+  }
+
+  .hero h1 {
+    font: 500 clamp(3rem, 8vw, 5.6rem)/0.98 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 0 0 28px;
+  }
+
+  .tagline {
+    font: 400 clamp(1.25rem, 2.6vw, 1.6rem)/1.45 var(--serif);
+    max-width: 34ch;
+    margin: 0 0 36px;
+    color: var(--ink);
+  }
+
+  .traits {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 36px;
+  }
+
+  .contact-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 32px;
+    font-size: 0.97rem;
+  }
+
+  .contact-line a {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .contact-line a:hover {
+    border-color: var(--ledger-red);
+    color: var(--ledger-red);
+  }
+
+  /* Ledger rule: the signature element, drawn in on load */
+  .ledger-rule {
+    height: 2px;
+    background: var(--ink);
+    transform-origin: left center;
+    animation: draw-rule 1.1s cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  .ledger-rule.thin {
+    height: 1px;
+    background: var(--rule);
+    animation-delay: 0.15s;
+  }
+
+  @keyframes draw-rule {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+  }
+
+  /* Sections */
+  section {
+    padding-block: clamp(48px, 7vw, 88px);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  section:last-of-type {
+    border-bottom: none;
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font: 500 2rem/1.15 var(--serif);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .section-body {
+    max-width: 66ch;
+  }
+
+  p { margin: 0 0 1em; }
+
+  /* About: a single-column prose block with the summary */
+  .about-lead {
+    font: 400 1.35rem/1.55 var(--serif);
+    margin: 0 0 1.2em;
+  }
+
+  /* Experience as a ledger: columns of period, company, project */
+  .ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ledger li {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    padding: 26px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ledger li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .period {
+    font-size: 0.95rem;
+    color: var(--muted);
+    padding-top: 4px;
+  }
+
+  .ledger h3 {
+    font: 500 1.4rem/1.25 var(--serif);
+    margin: 0 0 4px;
+  }
+
+  .ledger .role {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* Projects: stacked entries, each with its own rule */
+  .project {
+    padding-block: 28px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .project:first-child {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .project h3 {
+    font: 500 1.45rem/1.25 var(--serif);
+    margin: 0 0 6px;
+  }
+
+  .project .meta {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: 0 0 14px;
+  }
+
+  .project ul {
+    margin: 0;
+    padding-left: 1.1em;
+  }
+
+  .project li {
+    margin-bottom: 6px;
+  }
+
+  .project li::marker {
+    color: var(--ledger-red);
+  }
+
+  /* Operations: two-column definition-style list */
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .facts div:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .facts dt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    padding-top: 2px;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .tools {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+  }
+
+  /* Skills and education */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .two-col h3 {
+    font: 500 1.2rem/1.3 var(--serif);
+    margin: 0 0 12px;
+  }
+
+  .two-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .two-col li {
+    padding: 8px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .two-col li:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* Contact */
+  .contact-big {
+    font: 400 clamp(1.8rem, 4.5vw, 2.6rem)/1.3 var(--serif);
+    margin: 0 0 24px;
+  }
+
+  .contact-big a {
+    border-bottom: 1px solid var(--ledger-red);
+    transition: color 0.2s;
+  }
+
+  .contact-big a:hover {
+    color: var(--ledger-red);
+  }
+
+  .closing-quote {
+    margin-top: 56px;
+    font: 400 1.05rem/1.6 var(--serif);
+    font-style: italic;
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  footer {
+    padding-block: 32px 48px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  footer .wrap {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+
+    .section-head {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .ledger li,
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+
+    .two-col {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .site-nav ul {
+      gap: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="name" href="#top">Venkatraman Se</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#operations">Operations</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+  <header class="hero wrap">
+    <h1>Venkatraman Se</h1>
+    <p class="tagline">Accounts receivable specialist with 7.5 years of running the full cycle, from customer setup to cash in the bank.</p>
+    <p class="traits">Flexible, proactive, and strategic.</p>
+    <div class="contact-line">
+      <a href="mailto:venkat.rp7@gmail.com">venkat.rp7@gmail.com</a>
+      <a href="tel:+919884269448">+91 98842 69448</a>
+      <span>Chennai, India</span>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="ledger-rule"></div>
+    <div class="ledger-rule thin"></div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>About</h2>
+        <div class="section-body">
+          <p class="about-lead">I have spent over seven years in accounts receivable, working on processes for European, Latin American, and US B2B customers.</p>
+          <p>My work covers the whole receivables life cycle: customer master data, billing, collections, disputes, reconciliation, cash application, month-end reporting, and bad debt reporting. I have carried several offshore knowledge transfers through to successful go-lives, and I am comfortable leading client calls and keeping those relationships steady.</p>
+          <p>Beyond the daily work, I focus on running operations as intelligent operations. I document processes, look for simpler ways to run them, and suggest automation where it helps. I also train colleagues on process and operational maturity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <div class="section-body">
+          <p>Three employers over seven and a half years, each one building on the last.</p>
+        </div>
+      </div>
+
+      <ol class="ledger" style="padding-left:0">
+        <li>
+          <div class="period">2014 to 2019</div>
+          <div>
+            <h3>Accenture Solution Pvt Ltd</h3>
+            <p class="role">Accounts receivable, Project Bravo (pilot)</p>
+          </div>
+        </li>
+        <li>
+          <div class="period">2019 to 2021</div>
+          <div>
+            <h3>HCL Global Services Pvt Ltd</h3>
+            <p class="role">Accounts receivable, Project MRC</p>
+          </div>
+        </li>
+        <li>
+          <div class="period">2021 to 2023</div>
+          <div>
+            <h3>Capgemini Pvt Ltd</h3>
+            <p class="role">Accounts receivable, Project FedEx</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <div class="section-body">
+          <p>A closer look at the three engagements behind that experience.</p>
+        </div>
+      </div>
+
+      <div class="section-body" style="max-width:none">
+        <article class="project">
+          <h3>Project Bravo</h3>
+          <p class="meta">Accenture, pilot project</p>
+          <ul>
+            <li>Learned the client's end-to-end business and the value it expected from the service.</li>
+            <li>Led the offshore knowledge transfer, taking over eight activities.</li>
+            <li>Prepared operations management documents and ran knowledge-transfer sessions for the team.</li>
+            <li>Ran weekly operational calls and kept teams aligned across different operating companies.</li>
+            <li>Set up new customer accounts and handled collections, reconciliation, and cash allocation.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h3>Project MRC</h3>
+          <p class="meta">HCL Global Services, IBS account</p>
+          <ul>
+            <li>Resolved customer queries by email and phone.</li>
+            <li>Set up contracts and ran quality checks for the team.</li>
+            <li>Led weekly team calls and joined daily customer query calls.</li>
+            <li>Kept the quality tracker and reported progress to the manager.</li>
+            <li>Held weekly error and escalation reviews with the relationship manager.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <h3>Project FedEx</h3>
+          <p class="meta">Capgemini</p>
+          <ul>
+            <li>Handled customer disputes from start to finish and coordinated with stakeholders.</li>
+            <li>Joined operations calls to build improvement plans.</li>
+            <li>Allocated work across the team and focused on aged accounts.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="operations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Operations</h2>
+        <div class="section-body">
+          <p>How I approach running a receivables operation day to day.</p>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div>
+          <dt>Operating model</dt>
+          <dd>Operation Maturity 4.0, run as intelligent operations.</dd>
+        </div>
+        <div>
+          <dt>Tools</dt>
+          <dd class="tools">SIPOC, HLPM, DLPM, the 3x3 business outcome indicators, SLA+, SWI documents, and control charts.</dd>
+        </div>
+        <div>
+          <dt>Team</dt>
+          <dd>Daily team huddles and floor operations reviews. Covered team leadership during lead absences for a 36-member team.</dd>
+        </div>
+        <div>
+          <dt>Reporting</dt>
+          <dd>Monthly client SLA and KPI reports, plus participation in client operations calls.</dd>
+        </div>
+        <div>
+          <dt>Improvement</dt>
+          <dd>Mapped end-to-end client operations, simplified processes, and proposed automation that was new to those customers.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <div class="section-body">
+          <p>What I bring to a receivables or operations team.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>Accounts receivable</h3>
+          <ul>
+            <li>Customer master data</li>
+            <li>Billing and invoicing</li>
+            <li>Collections and disputes</li>
+            <li>Reconciliation and cash application</li>
+            <li>Month-end and bad debt reporting</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Operations and technical</h3>
+          <ul>
+            <li>Operation Maturity and OE tools</li>
+            <li>Process simplification and automation</li>
+            <li>Photoshop and CorelDRAW</li>
+            <li>AWS, Linux (Ubuntu), and DevOps basics</li>
+            <li>English and Tamil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Education</h2>
+        <div class="section-body">
+          <p><strong style="font-weight:500">Bachelor of Computer Applications (BCA)</strong><br>
+          Sri Chandrasekharendra Saraswathi Viswa Mahavidyalaya, Kancheepuram<br>
+          2008 to 2011</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <div class="section-body">
+          <p class="contact-big"><a href="mailto:venkat.rp7@gmail.com">venkat.rp7@gmail.com</a></p>
+          <p class="contact-big"><a href="tel:+919884269448">+91 98842 69448</a></p>
+          <p>Based in Chennai, Tamil Nadu, India.</p>
+          <p class="closing-quote">"Hard work if used alone makes you tired, but if you work hard along with smart thinking, you will definitely reach the peak of success." Reka Menon</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Venkatraman Se</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+</body>
+</html>
